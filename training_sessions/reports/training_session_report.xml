@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_report_training_sessions" model="ir.actions.report">
+        <field name="name">Training Session Report</field>
+        <field name="model">training.session</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="model_training_session"/>
+        <field name="report_name">training_sessions.training_session_report_template</field>
+        <field name="report_file">training_sessions.training_session_report_template</field>
+    </record>
+
+    <template id="training_session_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+
+                    <h2 style="text-align:center; margin-bottom:15px;">
+                        Training Session:
+                        <t t-esc="o.name"/>
+                    </h2>
+
+                    <p>
+                        <strong>Trainer:</strong>
+                        <t t-esc="o.trainer_id.name"/>
+                    </p>
+                    <p>
+                        <strong>Start:</strong>
+                        <t t-esc="o.start_date or '-'"/>
+                        <strong>End:</strong>
+                        <t t-esc="o.end_date or '-'"/>
+                    </p>
+
+                    <!-- Present Students -->
+                    <h3 style="margin-top:20px;">Present Students</h3>
+                    <table class="table table-sm table-bordered"
+                           style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+                        <thead style="background:#f0f0f0;">
+                            <tr>
+                                <th style="text-align:left; padding:5px;">Student</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.student_attendance_ids" t-as="data">
+                                <t t-if="data.status == 'present'">
+                                    <t t-foreach="data.student_ids" t-as="std">
+                                        <tr>
+                                            <td style="padding:5px;">
+                                                <t t-esc="std.name"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- Absent Students -->
+                    <h3 style="margin-top:20px;">Absent Students</h3>
+                    <table class="table table-sm table-bordered" style="width:100%; border-collapse:collapse;">
+                        <thead style="background:#f0f0f0;">
+                            <tr>
+                                <th style="text-align:left; padding:5px;">Student</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o.student_attendance_ids" t-as="data">
+                                <t t-if="data.status == 'not_present'">
+                                    <t t-foreach="data.student_ids" t-as="std">
+                                        <tr>
+                                            <td style="padding:5px;">
+                                                <t t-esc="std.name"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

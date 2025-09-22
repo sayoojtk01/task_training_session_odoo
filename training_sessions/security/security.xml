@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Category for Training Session -->
+    <record id="module_category_training_sessions" model="ir.module.category">
+        <field name="name">Training Session</field>
+        <field name="description">Category For Training Session</field>
+    </record>
+
+    <!-- Group for Trainer -->
+    <record id="group_training_sessions_trainer" model="res.groups">
+        <field name="name">Trainer</field>
+        <field name="category_id" ref="module_category_training_sessions"/>
+    </record>
+
+    <!-- Group for Admin -->
+    <record id="group_training_sessions_admin" model="res.groups">
+        <field name="name">Admin</field>
+        <field name="category_id" ref="module_category_training_sessions"/>
+         <field name="implied_ids" eval="[(4, ref('group_training_sessions_trainer'))]"/>
+    </record>
+
+</odoo>

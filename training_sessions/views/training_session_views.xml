@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_training_session_list" model="ir.ui.view">
+        <field name="name">training.session.list</field>
+        <field name="model">training.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="trainer_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state" decoration-warning="state=='ongoing'" decoration-success="state=='complete'"
+                       decoration-muted="state=='cancel'" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_training_session_form" model="ir.ui.view">
+        <field name="name">training.session.form</field>
+        <field name="model">training.session</field>
+        <field name="arch" type="xml">
+            <form string="Training Session">
+                <header>
+                    <button name="action_ongoing_session"
+                            type="object"
+                            string="Start Session"
+                            class="btn-primary"
+                            invisible="state not in ['draft'] or not id"/>
+                    <button name="action_complete_session"
+                            type="object"
+                            string="Mark Completed"
+                            class="btn-success"
+                            invisible="state not in ['ongoing']"/>
+                    <button name="action_cancel_session"
+                            type="object"
+                            string="Cancel"
+                            class="btn-secondary"
+                            invisible="state not in ['draft','ongoing']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ongoing,complete,cancel"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Enter Training Session Title"/>
+                        </h1>
+                    </div>
+
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_view_student_attendance"
+                                class="oe_stat_button"
+                                icon="fa-check-square"
+                                type="object"
+                                string="Attendances"
+                                invisible="not student_ids or state in ('draft','cancel')"/>
+                    </div>
+
+                    <notebook>
+                        <page string="General Info">
+                            <group>
+                                <group>
+                                    <field name="trainer_id" options="{'no_create': True}" required="1"
+                                           readonly="not state in ['draft']"/>
+                                    <field name="student_ids" widget="many2many_tags" options="{'no_create': True}"
+                                           required="1" readonly="not state in ['draft','ongoing']"/>
+                                </group>
+                                <group>
+                                    <field name="start_date" widget="date" readonly="not state in ['draft']"/>
+                                    <field name="end_date" widget="date" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_training_session" model="ir.actions.act_window">
+        <field name="name">Training Sessions</field>
+        <field name="res_model">training.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

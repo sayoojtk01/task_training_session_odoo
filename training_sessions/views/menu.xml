@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem id="menu_training_root"
+              name="Training Sessions"
+              groups="training_sessions.group_training_sessions_admin,training_sessions.group_training_sessions_trainer"/>
+
+    <menuitem id="menu_training_sessions"
+              parent="menu_training_root"
+              action="action_training_session"
+              name="Sessions"
+              sequence="1"
+              groups="training_sessions.group_training_sessions_admin,training_sessions.group_training_sessions_trainer"/>
+
+    <menuitem id="menu_training_attendances"
+              parent="menu_training_root"
+              action="action_students_attendance"
+              name="Attendances"
+              sequence="2"
+              groups="training_sessions.group_training_sessions_admin,training_sessions.group_training_sessions_trainer"/>
+
+</odoo>
